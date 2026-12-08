@@ -38,18 +38,21 @@ jobs:
       check-links: false
       check-quarto-links: false
       check-ai-tells: false
-      # The line-break and typos checks only read lines a pull request adds,
-      # and skip themselves with no base; the suite passes none by itself.
-      new-line-breaks-base-ref: ${{ github.event.pull_request.base.sha }}
-      typos-base-ref: ${{ github.event.pull_request.base.sha }}
+      # The line-break and typos checks only read lines added since the base:
+      # the PR base on pull requests, the previous main commit on pushes.
+      # With no base (manual runs) they skip themselves silently.
+      new-line-breaks-base-ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      typos-base-ref: ${{ github.event.pull_request.base.sha || github.event.before }}
       # README.Rmd is the README source in this repo, so check it too.
       new-line-breaks-globs: '*.md *.Rmd'
       # Vendored extensions are linted upstream, not here.
       yaml-paths-ignore: '_extensions/**'
-      # Scope the list-item splice check to the PR diff; with no base it
-      # skips itself.
-      markdown-base-ref: ${{ github.event.pull_request.base.sha }}
+      # Scope the list-item splice check the same way. With no base it skips
+      # itself with a warning, which an annotation gate fails on, so manual
+      # runs diff against their own commit, which adds no lines.
+      markdown-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
       # lint-qmd's defaults (80-column lines, one H1 per file) contradict
       # semantic line breaks and Quarto page structure, and the suite has
-      # no per-check fail input to make it warn-only; off until gha has one.
+      # no per-check fail input to make it warn-only; off until gha has one
+      # (https://github.com/Morrison-Lab/gha/issues/2343).
       lint-qmd: false

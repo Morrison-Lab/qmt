@@ -127,7 +127,7 @@ qmt/
 | `check-links.yml` | Push/PR/weekly | Link validation |
 | `lint-project.yaml` | Push/PR | R code linting |
 | `lint-changed-files.yaml` | Pull request | Lint only changed R files |
-| `check-quarto-manuscript.yml` | Push/PR | The gha standard check suite: BibTeX DOIs, curly quotes and dashes, junk files, secrets, typos, line breaks, YAML, workflow and Markdown lint |
+| `check-quarto-manuscript.yml` | Push/PR | The [gha standard check suite](https://github.com/Morrison-Lab/gha#readme) for Quarto manuscripts |
 | `check-ai-tells.yml` | Push/PR | Advisory scan for AI-generated prose tells |
 | `claude.yml` | `@claude` mentions | Claude Code agent |
 | `claude-code-review.yml` | Pull request | Automated code review |
