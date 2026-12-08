@@ -1,10 +1,13 @@
 name: Check Links
 
 # Thin caller for the shared reusable workflow in Morrison-Lab/gha.
-# The reusable workflow reproduces the previous standalone behavior: lychee
-# link check over .qmd/.md/.html, a PR skip-label ("links checked by hand"),
-# and auto-filing an issue when links break on main. We pass our repo-local
-# lychee.toml so the qmt-specific excludes still apply.
+# The reusable workflow keeps the previous standalone behavior: a lychee link
+# check over .qmd/.md/.html, a PR skip-label ("links checked by hand"), and an
+# issue when links break on main. Two things differ: on a PR, a 5xx or
+# unreachable host fails the check only for a link on a line the PR adds, and
+# a repeat failure on main comments on the open issue instead of filing a new
+# one. We pass our repo-local lychee.toml so the qmt-specific excludes still
+# apply.
 # See https://github.com/Morrison-Lab/gha for inputs and versioning.
 
 on:
@@ -19,8 +22,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Keep the job id (link-checker) matching the previous standalone workflow so
-  # the status-check context name doesn't change.
+  # The check is now named `link-checker / link-checker` (caller job id, then
+  # the reusable workflow's job). No ruleset requires the old `link-checker`.
   link-checker:
     permissions:
       contents: read
