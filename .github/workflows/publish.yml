@@ -23,11 +23,14 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/quarto-publish.yml@v3
     with:
       setup-r: true
+      # downlit and xml2 are for `code-link: true`; without them every page warns.
       r-packages: |
         any::knitr
         any::rmarkdown
         any::tibble
         any::ggplot2
+        any::downlit
+        any::xml2
       output-dir: _manuscript
       # Publish HTML only, as before (not the PDF, Word and JATS outputs).
       formats: html

@@ -59,7 +59,9 @@ Code chunks execute and embed results:
 ```{r}
 #| label: tbl-summary
 #| tbl-cap: "Example summary statistics."
-summary(mtcars[, c("mpg", "wt", "hp")])
+mtcars[, c("mpg", "wt", "hp")] |>
+  summary() |>
+  knitr::kable()
 ```
 
 Supplementary analyses live in a separate notebook

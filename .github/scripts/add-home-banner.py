@@ -170,7 +170,11 @@ def main():
     else:
         print("\nNo changed pages detected (no page carries gha's highlight marker)")
         if os.getenv("HIGHLIGHT_CHANGES") == "true":
-            print("::warning::Highlighting is on but no page carries gha's highlight marker; if the PR changes pages, gha may have renamed it.")
+            # A log line, not a ::warning::. gha marks only pages whose text
+            # changed, so a PR that changes markup but not wording (a table
+            # rebuilt with kable, say) legitimately marks nothing, and the
+            # annotation gate fails on any warning.
+            print("Highlighting is on but no page carries gha's highlight marker; if the PR changes page text, gha may have renamed the marker.")
     
     # Find all HTML files recursively
     html_files = list(html_dir.rglob('*.html'))
