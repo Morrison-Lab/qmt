@@ -133,7 +133,7 @@ qmt/
 | `claude-code-review.yml` | Pull request | Automated code review |
 | `copilot-setup-steps.yml` | Copilot agent | Preconfigure Copilot environment |
 | `summary.yml` | New issue | AI issue summary |
-| `annotation-gate.yml` | Any workflow run finishing | One `annotation-gate` check per commit that fails on error or warning annotations, even from passing jobs |
+| `annotation-gate.yml` | Any workflow run finishing | One `annotation-gate` check per commit that fails on error, warning or notice annotations, even from passing jobs |
 | `check-merge-drops.yml` | Push/PR | Fail when a merge commit silently dropped lines either side added |
 
 PR previews render every format `_quarto.yml` declares, so no label is needed for the PDF or Word versions.
