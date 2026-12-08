@@ -122,9 +122,59 @@ journals.</p>
   <sec id="analysis">
     <title>Analysis</title>
     <p>Code chunks execute and embed results:</p>
-    <fig-group id="tbl-summary">
+    <fig id="tbl-summary">
       <caption><p>Table 1: Example summary statistics.</p></caption>
-    </fig-group>
+      <table-wrap>
+        <table>
+          <thead>
+            <tr>
+              <th align="left"></th>
+              <th align="left">mpg</th>
+              <th align="left">wt</th>
+              <th align="left">hp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Min. :10.40</td>
+              <td align="left">Min. :1.513</td>
+              <td align="left">Min. : 52.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">1st Qu.:15.43</td>
+              <td align="left">1st Qu.:2.581</td>
+              <td align="left">1st Qu.: 96.5</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Median :19.20</td>
+              <td align="left">Median :3.325</td>
+              <td align="left">Median :123.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Mean :20.09</td>
+              <td align="left">Mean :3.217</td>
+              <td align="left">Mean :146.7</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">3rd Qu.:22.80</td>
+              <td align="left">3rd Qu.:3.610</td>
+              <td align="left">3rd Qu.:180.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Max. :33.90</td>
+              <td align="left">Max. :5.424</td>
+              <td align="left">Max. :335.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
     <p>Supplementary analyses live in a separate notebook
     (<monospace>notebooks/supplementary-analysis.qmd</monospace>) and
     are embedded in the HTML output automatically.</p>
@@ -278,17 +328,64 @@ journals.</p>
   <sec id="analysis-nb-article">
     <title>Analysis</title>
     <p>Code chunks execute and embed results:</p>
+    <sec specific-use="notebook-content">
+    <code language="r script">mtcars[, c(&quot;mpg&quot;, &quot;wt&quot;, &quot;hp&quot;)] |&gt;
+  summary() |&gt;
+  knitr::kable()</code>
     <fig id="tbl-summary-nb-article">
       <caption><p>Table 1: Example summary statistics.</p></caption>
-      <code language="r script">summary(mtcars[, c(&quot;mpg&quot;, &quot;wt&quot;, &quot;hp&quot;)])
-#&gt;       mpg              wt              hp       
-#&gt;  Min.   :10.40   Min.   :1.513   Min.   : 52.0  
-#&gt;  1st Qu.:15.43   1st Qu.:2.581   1st Qu.: 96.5  
-#&gt;  Median :19.20   Median :3.325   Median :123.0  
-#&gt;  Mean   :20.09   Mean   :3.217   Mean   :146.7  
-#&gt;  3rd Qu.:22.80   3rd Qu.:3.610   3rd Qu.:180.0  
-#&gt;  Max.   :33.90   Max.   :5.424   Max.   :335.0</code>
+      <table-wrap>
+        <table>
+          <thead>
+            <tr>
+              <th align="left"></th>
+              <th align="left">mpg</th>
+              <th align="left">wt</th>
+              <th align="left">hp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Min. :10.40</td>
+              <td align="left">Min. :1.513</td>
+              <td align="left">Min. : 52.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">1st Qu.:15.43</td>
+              <td align="left">1st Qu.:2.581</td>
+              <td align="left">1st Qu.: 96.5</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Median :19.20</td>
+              <td align="left">Median :3.325</td>
+              <td align="left">Median :123.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Mean :20.09</td>
+              <td align="left">Mean :3.217</td>
+              <td align="left">Mean :146.7</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">3rd Qu.:22.80</td>
+              <td align="left">3rd Qu.:3.610</td>
+              <td align="left">3rd Qu.:180.0</td>
+            </tr>
+            <tr>
+              <td align="left"></td>
+              <td align="left">Max. :33.90</td>
+              <td align="left">Max. :5.424</td>
+              <td align="left">Max. :335.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
     </fig>
+    </sec>
     <p>Supplementary analyses live in a separate notebook
     (<monospace>notebooks/supplementary-analysis.qmd</monospace>) and
     are embedded in the HTML output automatically.</p>
