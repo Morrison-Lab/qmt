@@ -361,6 +361,7 @@ jobs:
             PR_URL="$EXISTING"
             PR_VERB="pushed new commits to existing draft PR"
           else
+            # shellcheck disable=SC2016 # the backticks are Markdown for the PR body, not a command substitution
             PR_BODY=$(printf 'Draft PR opened by `@claude` to address #%s.\n\nTriggered by [workflow run](%s).\n\nAddresses #%s.\n' \
               "$ISSUE_NUMBER" "$RUN_URL" "$ISSUE_NUMBER")
             if [ -z "$ISSUE_TITLE" ]; then
