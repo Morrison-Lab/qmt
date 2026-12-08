@@ -9,6 +9,7 @@ Thank you for your interest in contributing to this manuscript!
 If you're working on content for this manuscript:
 
 1. **Create a new branch** for your work:
+
    ```bash
    git checkout -b section/your-topic
    ```
@@ -16,17 +17,20 @@ If you're working on content for this manuscript:
 2. **Edit `index.qmd`** or add supplementary notebooks in `notebooks/`
 
 3. **Preview your changes** locally:
+
    ```bash
    quarto preview
    ```
 
 4. **Commit your changes**:
+
    ```bash
    git add .
    git commit -m "Add section on your topic"
    ```
 
 5. **Push and create a pull request**:
+
    ```bash
    git push origin section/your-topic
    ```
@@ -46,6 +50,7 @@ If you're working on content for this manuscript:
 - Use `code` formatting for inline code, file names, and commands
 - Use code blocks with language specification for longer code examples
 - Use callout boxes for important information:
+
   ```markdown
   ::: {.callout-note}
   Important information here
@@ -56,6 +61,7 @@ If you're working on content for this manuscript:
 
 1. Place images in the `images/` directory
 2. Reference them in your `.qmd` file:
+
    ```markdown
    ![Caption text](images/your-image.png){#fig-label}
    ```
