@@ -1,0 +1,55 @@
+# Runs gha's standard check suite for Quarto manuscript repositories in one
+# job.
+#
+# It replaces the hand-written bibliography-DOI and non-standard-character
+# workflows (and the local script copies they ran) and adds the suite's
+# other checks (junk files, secrets, new line breaks, typos, YAML, workflow
+# and Markdown lint, orphaned images, typed output, informal definitions),
+# so a manuscript made from this template gets every check gha adds to the
+# suite through the @v3 tag.
+#
+# Three checks stay in their own callers, and are off in the suite, because
+# the suite does not pass through the options they use
+# (https://github.com/Morrison-Lab/gha/issues/2343):
+# - check-links.yml: weekly schedule, a skip label, and an issue on failure.
+# - check-quarto-links.yml: fragment checks and paths-ignore.
+# - check-ai-tells.yml: path filters and warn-only.
+#
+# See https://github.com/Morrison-Lab/gha#readme for every input.
+name: Check Quarto manuscript
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-quarto-manuscript.yml@v3
+    with:
+      # The old script scanned .qmd and .R files; the suite's default is
+      # .qmd and .md. Keep the old scope: CLAUDE.md, CONTRIBUTING.md and
+      # .github/copilot-instructions.md still use em dashes.
+      non-standard-chars-extensions: '.qmd, .R'
+      check-links: false
+      check-quarto-links: false
+      check-ai-tells: false
+      # The line-break and typos checks only read lines a pull request adds,
+      # and skip themselves with no base; the suite passes none by itself.
+      new-line-breaks-base-ref: ${{ github.event.pull_request.base.sha }}
+      typos-base-ref: ${{ github.event.pull_request.base.sha }}
+      # README.Rmd is the README source in this repo, so check it too.
+      new-line-breaks-globs: '*.md *.Rmd'
+      # Vendored extensions are linted upstream, not here.
+      yaml-paths-ignore: '_extensions/**'
+      # Scope the list-item splice check to the PR diff; with no base it
+      # skips itself.
+      markdown-base-ref: ${{ github.event.pull_request.base.sha }}
+      # lint-qmd's defaults (80-column lines, one H1 per file) contradict
+      # semantic line breaks and Quarto page structure, and the suite has
+      # no per-check fail input to make it warn-only; off until gha has one.
+      lint-qmd: false
