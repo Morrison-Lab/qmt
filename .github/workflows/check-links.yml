@@ -1,5 +1,15 @@
 name: Check Links
 
+# Thin caller for the shared reusable workflow in Morrison-Lab/gha.
+# The reusable workflow keeps the previous standalone behavior: a lychee link
+# check over .qmd/.md/.html, a PR skip-label ("links checked by hand"), and an
+# issue when links break on main. Two things differ: on a PR, a 5xx or
+# unreachable host fails the check only for a link on a line the PR adds, and
+# a repeat failure on main comments on the open issue instead of filing a new
+# one. We pass our repo-local lychee.toml so the qmt-specific excludes still
+# apply.
+# See https://github.com/Morrison-Lab/gha for inputs and versioning.
+
 on:
   push:
     branches:
@@ -12,63 +22,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The check is now named `link-checker / link-checker` (caller job id, then
+  # the reusable workflow's job). No ruleset requires the old `link-checker`.
   link-checker:
-    runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: write
       pull-requests: read
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Check for manual override label
-        id: check-label
-        if: github.event_name == 'pull_request'
-        run: |
-          LABEL_EXISTS=$(gh pr view "${{ github.event.pull_request.number }}" --json labels --jq 'if (.labels[].name | select(. == "links checked by hand")) then "true" else "false" end')
-          echo "skip=$LABEL_EXISTS" >> "$GITHUB_OUTPUT"
-          if [ "$LABEL_EXISTS" = "true" ]; then
-            echo "Manual override enabled: 'links checked by hand' label found"
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Skip message
-        if: github.event_name == 'pull_request' && steps.check-label.outputs.skip == 'true'
-        run: |
-          echo "::notice::Links check skipped - 'links checked by hand' label present on PR"
-
-      - name: Check links in markdown and HTML files
-        id: lychee
-        if: github.event_name != 'pull_request' || steps.check-label.outputs.skip != 'true'
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --verbose --no-progress --config lychee.toml './**/*.qmd' './**/*.md' './**/*.html'
-          fail: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create issue on main branch if links are broken
-        if: failure() && github.ref == 'refs/heads/main'
-        run: |
-          BODY=$(cat <<'EOF'
-          The link checker found broken links in the main branch.
-
-          **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-
-          Please review the workflow logs above for details on which links are broken.
-
-          This issue was automatically created by the link checker workflow.
-
-          @copilot please fix the broken links found in the main branch.
-          EOF
-          )
-          gh issue create \
-            --title "Broken links detected in main branch" \
-            --body "$BODY" \
-            --label "bug,automated,copilot"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: Morrison-Lab/gha/.github/workflows/check-links.yml@v3
+    with:
+      lychee-config: lychee.toml
