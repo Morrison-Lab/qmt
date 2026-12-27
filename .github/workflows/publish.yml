@@ -32,8 +32,10 @@ jobs:
         any::downlit
         any::xml2
       output-dir: _manuscript
-      # Publish HTML only, as before (not the PDF, Word and JATS outputs).
-      formats: html
+      # `formats` is left out, so one `quarto render` builds every format that
+      # _quarto.yml declares: the page links to the Word, PDF and MECA files (qmt#12).
+      # TinyTeX is for the PDF.
+      tinytex: true
       timezone: America/Los_Angeles
       freeze-cache: true
       checkout-submodules: true
