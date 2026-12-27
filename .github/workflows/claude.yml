@@ -298,36 +298,26 @@ jobs:
             contains(github.event.comment.body, '@claude review') ||
             contains(github.event.review.body, '@claude review')
           )
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          PR_NUMBER="${{ github.event.pull_request.number || github.event.issue.number }}"
-          echo "Dispatching claude-code-review.yml for PR #$PR_NUMBER (@claude review comment)."
-          gh workflow run claude-code-review.yml -f pr_number="$PR_NUMBER" \
-            || echo "::warning::Could not dispatch claude-code-review.yml; review will not auto-run."
+        # Starts the review on the PR's own branch, so its checks show on the PR
+        # (Morrison-Lab/ai-config#1369).
+        uses: Morrison-Lab/gha/.github/actions/dispatch-review@v3
+        with:
+          pr-number: ${{ github.event.pull_request.number || github.event.issue.number }}
 
       - name: Dispatch code review if Claude pushed commits
         if: |
           always() &&
           steps.dedup.outputs.skip != 'true' &&
           (github.event.pull_request.number || github.event.issue.pull_request) &&
-          steps.head_before.outputs.sha != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SHA_BEFORE: ${{ steps.head_before.outputs.sha }}
-          SHA_AFTER: ${{ steps.head_after.outputs.sha }}
-        run: |
-          PR_NUMBER="${{ github.event.pull_request.number || github.event.issue.number }}"
-          echo "before=$SHA_BEFORE  after=$SHA_AFTER"
-          if [ -n "$SHA_AFTER" ] && [ "$SHA_AFTER" != "$SHA_BEFORE" ]; then
-            echo "Claude pushed new commits; dispatching code review."
-            gh workflow run claude-code-review.yml -f pr_number="$PR_NUMBER" \
-              || echo "::warning::Could not dispatch claude-code-review.yml."
-          else
-            echo "No new commits on PR head; skipping review dispatch."
-          fi
+          steps.head_before.outputs.sha != '' &&
+          steps.head_after.outputs.sha != '' &&
+          steps.head_after.outputs.sha != steps.head_before.outputs.sha
+        uses: Morrison-Lab/gha/.github/actions/dispatch-review@v3
+        with:
+          pr-number: ${{ github.event.pull_request.number || github.event.issue.number }}
 
       - name: Push branch and open draft PR for issue trigger
+        id: issue_pr
         if: |
           always() &&
           steps.dedup.outputs.skip != 'true' &&
@@ -378,8 +368,15 @@ jobs:
             echo "Opened draft PR: $PR_URL"
             PR_VERB="opened draft PR"
           fi
-          gh workflow run claude-code-review.yml -f pr_number="${PR_URL##*/}" \
-            || echo "::warning::Could not dispatch claude-code-review.yml."
+          echo "number=${PR_URL##*/}" >> "$GITHUB_OUTPUT"
           gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
             --body "Pushed Claude's commits to \`${BRANCH}\` and ${PR_VERB}: ${PR_URL}" \
             || echo "::warning::Could not post PR link as issue comment."
+
+      - name: Dispatch code review of the issue's PR
+        if: always() && steps.issue_pr.outputs.number != ''
+        uses: Morrison-Lab/gha/.github/actions/dispatch-review@v3
+        with:
+          pr-number: ${{ steps.issue_pr.outputs.number }}
+          pr-branch: ${{ steps.issue_branch.outputs.branch }}
+          pr-head-repo: ${{ github.repository }}
