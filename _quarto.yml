@@ -16,7 +16,7 @@ manuscript:
 # GitHub repo — update this when using the template in a new repo.
 # Drives the "Edit this page" / "View source" links and the GitHub icon
 # in the title banner (injected by _repo-links.lua).
-repo-url: https://github.com/d-morrison/qmt
+repo-url: https://github.com/Morrison-Lab/qmt
 repo-actions: [edit, source]
 
 

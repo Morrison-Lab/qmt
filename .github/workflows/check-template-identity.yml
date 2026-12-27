@@ -1,0 +1,29 @@
+# Fails a repository made from this template while its config still holds the
+# template's repository URL, Pages URL, title, or placeholder author.
+# "Use this template" copies this workflow into every new repository;
+# in Morrison-Lab/qmt itself it passes with a notice.
+# Copied from Morrison-Lab/gha's examples/check-template-identity.yml.
+name: Check template identity
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-template-identity.yml@v3
+    with:
+      template: Morrison-Lab/qmt
+      files: '_quarto.yml DESCRIPTION index.qmd'
+      strings: |
+        Quarto Manuscript Template
+        Your Name
+        your.email@example.com
+        YOUR-USERNAME
