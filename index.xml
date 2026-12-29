@@ -122,6 +122,7 @@ journals.</p>
   <sec id="analysis">
     <title>Analysis</title>
     <p>Code chunks execute and embed results:</p>
+    <p><italic>R</italic></p>
     <fig id="tbl-summary">
       <caption><p>Table 1: Example summary statistics.</p></caption>
       <table-wrap>
@@ -187,6 +188,7 @@ journals.</p>
   (<xref alt="Figure 1" rid="fig-example">Figure 1</xref>) and tables
   with <monospace>@tbl-summary</monospace>
   (<xref alt="Table 1" rid="tbl-summary">Table 1</xref>).</p>
+  <p><italic>R</italic></p>
   <fig id="fig-example">
     <caption><p>Figure 1: Fuel economy vs. weight for 32
     cars.</p></caption>
@@ -329,6 +331,7 @@ journals.</p>
     <title>Analysis</title>
     <p>Code chunks execute and embed results:</p>
     <sec specific-use="notebook-content">
+    <p><italic>R</italic></p>
     <code language="r script">mtcars[, c(&quot;mpg&quot;, &quot;wt&quot;, &quot;hp&quot;)] |&gt;
   summary() |&gt;
   knitr::kable()</code>
@@ -399,6 +402,7 @@ journals.</p>
   with <monospace>@tbl-summary</monospace>
   (<xref alt="Table 1" rid="tbl-summary-nb-article">Table 1</xref>).</p>
   <sec id="cell-fig-example-nb-article" specific-use="notebook-content">
+  <p><italic>R</italic></p>
   <code language="r script">library(ggplot2)
 ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
@@ -475,6 +479,9 @@ the article.</p>
   <title>Data exploration</title>
   <fig id="tbl-data-head-nb-1">
     <caption><p>First six rows of the example dataset.</p></caption>
+    <p specific-use="wrapper">
+      <p><italic>R</italic></p>
+    </p>
     <code language="r script">head(mtcars)
 #&gt;                    mpg cyl disp  hp drat    wt  qsec vs am gear carb
 #&gt; Mazda RX4         21.0   6  160 110 3.90 2.620 16.46  0  1    4    4
@@ -489,6 +496,7 @@ the article.</p>
 <sec id="additional-models-nb-1">
   <title>Additional models</title>
   <sec specific-use="notebook-content">
+  <p><italic>R</italic></p>
   <code language="r script">fit &lt;- lm(mpg ~ wt + hp, data = mtcars)
 summary(fit)
 #&gt; 
@@ -513,6 +521,7 @@ summary(fit)
   </code>
   </sec>
   <sec id="cell-fig-residuals-nb-1" specific-use="notebook-content">
+  <p><italic>R</italic></p>
   <code language="r script">par(mfrow = c(2, 2))
 plot(fit)
   </code>
